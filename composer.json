@@ -3,6 +3,11 @@
     "description": "The extended profiles for clogd/core (Fields, Patterns, Spans): field, pattern and span filters in CLOGD directives.",
     "type": "library",
     "license": "MIT",
+    "homepage": "https://github.com/clogd/clogd-php",
+    "support": {
+        "issues": "https://github.com/clogd/clogd-php/issues",
+        "source": "https://github.com/clogd/clogd-php"
+    },
     "keywords": ["logging", "log-level", "configuration", "environment", "clogd"],
     "require": {
         "php": ">=8.3",
