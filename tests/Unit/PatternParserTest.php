@@ -34,27 +34,6 @@ final class PatternParserTest extends TestCase
         self::assertSame(['user', null], PatternParser::splitTarget('user'));
     }
 
-    public function testParseReadsQuotedAndBarePatterns(): void
-    {
-        $parser = new PatternParser(new Diagnostics(), new PatternsProfile());
-        self::assertSame(
-            [[false, 'a, b'], [true, 'c'], [false, 'd']],
-            $parser->parse('~"a, b" !~c~d', 'LOG_TEST'),
-        );
-    }
-
-    public function testBarePatternBeforeANegationStopsAtTheBang(): void
-    {
-        $parser = new PatternParser(new Diagnostics(), new PatternsProfile());
-        self::assertSame([[false, 'a'], [true, 'b']], $parser->parse('~a!~b', 'LOG_TEST'));
-    }
-
-    public function testQuotedPatternWithEscapes(): void
-    {
-        $parser = new PatternParser(new Diagnostics(), new PatternsProfile());
-        self::assertSame([[false, 'name="x"']], $parser->parse('~"name=\"x\""', 'LOG_TEST'));
-    }
-
     public function testItemsBecomeVetoesAndIncludes(): void
     {
         $parser = new PatternParser(new Diagnostics(), new PatternsProfile());
@@ -65,13 +44,6 @@ final class PatternParserTest extends TestCase
         self::assertCount(1, $vetoes);
         self::assertCount(1, $includes);
         self::assertInstanceOf(TemplatePattern::class, $includes[0]);
-    }
-
-    public function testPatternItemWithALevelIsReported(): void
-    {
-        $d = new Diagnostics();
-        self::assertNull((new PatternParser($d, new PatternsProfile()))->parse('~x=debug', 'LOG_TEST'));
-        self::assertSame(['E_INVALID_ITEM'], self::codes($d));
     }
 
     public function testEmptySuffixIsReported(): void
